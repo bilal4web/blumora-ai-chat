@@ -1,0 +1,1 @@
+{"dependencies":{"@modelcontextprotocol/sdk":"^1.32.2"},"description":"A Blumora store page with an AI Connect chat that answers from the store's MCP server.","license":"Apache-2.0","name":"blumora-ai-chat","private":true,"scripts":{"start":"node server.mjs","test":"node --test"},"type":"module","version":"0.1.0"}
