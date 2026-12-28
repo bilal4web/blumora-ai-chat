@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  A Blumora store page with no build step. One script tag from jsDelivr defines <aiconnect-chat>, and the chat
+  reads the store's tools from the MCP server that server.mjs runs at /api/mcp. The visitor's own AI
+  account answers, through AI Wallet or a sign in to OpenRouter.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blumora — Toothpaste that cares for your smile</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+    <style>
+      body {
+        margin: 0;
+        background: var(--aic-ground);
+        color: var(--aic-ink);
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 20px;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--aic-muted);
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      .products {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+
+      .product {
+        padding: 16px;
+        border: 1px solid var(--aic-border);
+        border-radius: 12px;
+      }
+
+      .product h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+
+      .product p {
+        font-size: 15px;
+      }
+
+      .price {
+        margin-top: 8px;
+        font-weight: 600;
+        color: var(--aic-ink);
+      }
+
+      .frame-notice {
+        padding: 12px 16px;
+        border: 1px solid var(--aic-border);
+        border-radius: 12px;
+      }
+
+      .frame-notice[hidden] {
+        display: none;
+      }
+
+      aiconnect-chat {
+        --aic-inline-height: 640px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Blumora — Toothpaste that cares for your smile</h1>
+      <p>Real toothpaste, real prices, delivered free across Pakistan with cash on delivery. Ask the chat which one fits your teeth, and it searches this store's catalog before it answers.</p>
+      <div class="products">
+        <div class="product"><h2>HiSmile</h2><p>Whitening and fresh breath.</p><p class="price">Rs 1000 · 2-piece Rs 1500</p></div>
+        <div class="product"><h2>7.5% Hydroxyapatite</h2><p>Enamel support and sensitivity care.</p><p class="price">Rs 1000 · 2-piece Rs 1500</p></div>
+        <div class="product"><h2>Ecrin</h2><p>Everyday whitening, gentle on sensitive teeth.</p><p class="price">Rs 1200 · 2-piece Rs 1800</p></div>
+        <div class="product"><h2>FEG</h2><p>Cavity care and healthy gums.</p><p class="price">Rs 1500 · 2-piece Rs 1800</p></div>
+        <div class="product"><h2>Arencia</h2><p>Premium whitening and fresh breath.</p><p class="price">Rs 1500</p></div>
+        <div class="product"><h2>Coracode</h2><p>Sensitive teeth and cavity care.</p><p class="price">Rs 1500</p></div>
+      </div>
+      <p>Free delivery · Cash on delivery available on every product.</p>
+      <p class="frame-notice" hidden>
+        AI Wallet works on top level pages. Open this preview in its own tab to answer with the wallet, or sign in
+        to OpenRouter from the chat.
+      </p>
+      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Blumora assistant" credit
+        system="You are the Blumora store assistant. Recommend toothpaste from this store's catalog only, and search the catalog before each recommendation. Prices are in Pakistani rupees, delivery is free, and cash on delivery is available on every product. Answer in the visitor's language, and in a warm, friendly tone; the visitor may write in English or Roman Urdu. Be truthful about what the toothpaste does: it stops decay and cavity from progressing and protects the tooth from getting worse. It does not remove or cure a cavity, and a visible decayed tooth needs a dentist and a filling. Never say the toothpaste removes or cures a cavity."
+        suggestions='["Which toothpaste is best for sensitive teeth?", "7.5 toothpaste price?", "2-piece offer kya hai?"]'
+        tool-labels='{"search_products": "Searching the Blumora catalog"}'></aiconnect-chat>
+    </main>
+    <script>
+      // In an editor's preview frame, such as StackBlitz's, the page says how to reach AI Wallet.
+      if (window.top !== window) {
+        document.querySelector('.frame-notice').hidden = false;
+      }
+    </script>
+  </body>
+</html>
